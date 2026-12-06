@@ -1,4 +1,5 @@
 """FastAPI app for Road Engineer AI."""
+import os
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -34,7 +35,7 @@ def estimate_cost(inp: EstimateIn):
 
 @app.get("/dashboard")
 def dashboard():
-    return FileResponse("static/index.html")
+    return FileResponse(os.path.join(os.path.dirname(__file__), "..", "static", "index.html"))
 
 @app.get("/")
 def root():
